@@ -1,5 +1,5 @@
 > **Release mirror.** This repository is a read-only snapshot of
-> `conformance` 1.0.5, published from Overturo's main
+> `conformance` 1.0.6, published from Overturo's main
 > development repository. Issues and pull requests are welcome here; accepted
 > changes are ported upstream and appear in the next release snapshot.
 > Security reports: see [SECURITY.md](./SECURITY.md).
@@ -12,3 +12,16 @@ Shared fixtures every Overturo client is tested against. Each directory is one c
 - `discovery/` — the flow-disclosure inventory a client decodes before a decision session exists.
 - `signed_records/` — signed receipt and record envelopes with fixed key material, for verification round-trips.
 - `fixtures/` — authorization decision fixtures for the round-trip conformance check (`test_corpus_roundtrip.py`).
+
+## `elicitation/` — the decision shapes a tool call takes
+
+Generated from the Ruby reference (`Oap::Elicitation::ResponseBuilder`,
+`Oap::Canonical`) by their specs (`UPDATE_FIXTURES=1 bin/rspec
+spec/services/oap/elicitation/response_builder_spec.rb spec/services/oap/canonical_spec.rb`);
+the committed files must equal the builder's output (the spec is the drift gate).
+`@overturo/mcp-authorize`'s builder and canonicaliser are tested against them.
+
+- `url_error_data.json` — MCP 2025-11-25 "URL elicitation required" (`-32042`) error data: exactly one URL-mode elicitation.
+- `input_required.json` — MCP 2026-07-28 input-required result with one URL-mode `elicitation/create` request under `decision` and the opaque `requestState`.
+- `pending.json` — the pending tool result for a client that declared no URL elicitation: `structuredContent.held`, the decision id and URL, the expiry, the trigger and the next step.
+- `context_hash_cases.json` — `{context, canonical, sha256}` rows: the canonical JSON (sorted keys, no insignificant whitespace, string numbers) and its hex digest, which is a receipt's `context_hash`.

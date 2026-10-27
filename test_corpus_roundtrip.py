@@ -42,7 +42,7 @@ PINNED_FIELDS = [
     "cascade_step",
     "failed_bound",
     "decision_latency_ms",
-    "chronicle_id",
+    "record_id",
 ]
 
 
