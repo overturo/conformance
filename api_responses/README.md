@@ -7,7 +7,7 @@ against what the API actually sends, not against what the test author
 remembered.
 
 - Recordings: 57 across 53 operations
-- Published document digest: `933a97174969ed70` (the `document` field in every file)
+- Published document digest: `7303852d55f17d16` (the `document` field in every file)
 
 ## Layout
 
@@ -21,7 +21,7 @@ variant such as a query flavor — carries a step suffix: `Vouches_show.404.json
   "operationId": "Vouches_show",
   "request":  { "method": "GET", "path": "/api/v1/vouches/<PREFIX_ID:1>", "headers": { "...": "..." }, "body": null },
   "response": { "status": 200, "headers": { "Content-Type": "application/json; charset=utf-8" }, "body": { "vouch": { "...": "..." } } },
-  "document": "933a97174969ed70"
+  "document": "7303852d55f17d16"
 }
 ```
 
