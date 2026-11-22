@@ -1,5 +1,5 @@
 > **Release mirror.** This repository is a read-only snapshot of
-> `conformance` 1.0.7, published from Overturo's main
+> `conformance` 1.0.8, published from Overturo's main
 > development repository. Issues and pull requests are welcome here; accepted
 > changes are ported upstream and appear in the next release snapshot.
 > Security reports: see [SECURITY.md](./SECURITY.md).
@@ -12,6 +12,7 @@ Shared fixtures every Overturo client is tested against. Each directory is one c
 - `discovery/` — the flow-disclosure inventory a client decodes before a decision session exists.
 - `signed_records/` — signed receipt and record envelopes with fixed key material, for verification round-trips.
 - `fixtures/` — authorization decision fixtures for the round-trip conformance check (`test_corpus_roundtrip.py`).
+- `brand_colors/` — the brand colour rule, case by case (`cases.json`): which label a colour takes, whether it is refused, and whether it stands out from the light and the dark page or needs an edge. Written by hand; the server's rule, the workspace hint and `@overturo/js`'s `brandButtonStyle` are all tested against it.
 
 ## `elicitation/` — the decision shapes a tool call takes
 
