@@ -6,8 +6,8 @@ written. A client test that stubs a response from a recording is testing
 against what the API actually sends, not against what the test author
 remembered.
 
-- Recordings: 57 across 53 operations
-- Published document digest: `bbada78e973ca939` (the `document` field in every file)
+- Recordings: 70 across 62 operations
+- Published document digest: `325f379350ee9174` (the `document` field in every file)
 
 ## Layout
 
@@ -21,7 +21,7 @@ variant such as a query flavor — carries a step suffix: `Vouches_show.404.json
   "operationId": "Vouches_show",
   "request":  { "method": "GET", "path": "/api/v1/vouches/<PREFIX_ID:1>", "headers": { "...": "..." }, "body": null },
   "response": { "status": 200, "headers": { "Content-Type": "application/json; charset=utf-8" }, "body": { "vouch": { "...": "..." } } },
-  "document": "bbada78e973ca939"
+  "document": "325f379350ee9174"
 }
 ```
 

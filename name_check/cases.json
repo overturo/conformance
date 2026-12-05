@@ -1,0 +1,450 @@
+{
+  "$comment": "The name rule, case by case (name-check/2). An organisation writes the given name and the family name of the person an agreement is made out to; a wallet shows a given name (one or several), a family name and, when the credential gives one, a family name at birth. Letter case, accents on a Latin or Greek letter, the letters œ æ ß, the Turkish ı and İ (each is i), hyphens, apostrophes and spacing are not differences. A Cyrillic letter written with a mark is a letter of its own (й is not и, ё is not е, ў is not у, ї is not і), as ø is. The family name written must be the wallet’s family name or its family name at birth, whole. The given name written must be one of the given names the wallet shows, or several of them in a row. Nothing else matches: no initials, no nicknames, no swapped fields, no spelling table, no other alphabet. Every name here is made up. Everything that applies the rule is tested against these rows; edit them by hand when the rule changes on purpose, with a new version (name-check/2, 2026-11-28: the Cyrillic letters with a mark, and the Turkish ı).",
+  "version": "name-check/2",
+  "cases": [
+    {
+      "note": "the same name, as written",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "letter case is not a difference: an identity document writes names in capitals",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "CAMILLE", "family_name": "MARTIN"},
+      "matches": true
+    },
+    {
+      "note": "accents are not a difference: the document has none",
+      "written": {"given_name": "Hélène", "family_name": "Lefèvre"},
+      "shown": {"given_name": "HELENE", "family_name": "LEFEVRE"},
+      "matches": true
+    },
+    {
+      "note": "accents are not a difference: the organisation typed none",
+      "written": {"given_name": "Helene", "family_name": "Lefevre"},
+      "shown": {"given_name": "Hélène", "family_name": "Lefèvre"},
+      "matches": true
+    },
+    {
+      "note": "the same accented letter typed as a letter and a separate accent",
+      "written": {"given_name": "Hélène", "family_name": "Lefèvre"},
+      "shown": {"given_name": "Hélène", "family_name": "Lefèvre"},
+      "matches": true
+    },
+    {
+      "note": "ç is c",
+      "written": {"given_name": "François", "family_name": "Garçon"},
+      "shown": {"given_name": "FRANCOIS", "family_name": "GARCON"},
+      "matches": true
+    },
+    {
+      "note": "ë and ï: a diaeresis is an accent",
+      "written": {"given_name": "Zoë", "family_name": "Loïc"},
+      "shown": {"given_name": "ZOE", "family_name": "LOIC"},
+      "matches": true
+    },
+    {
+      "note": "œ is oe",
+      "written": {"given_name": "Camille", "family_name": "Lecœur"},
+      "shown": {"given_name": "CAMILLE", "family_name": "LECOEUR"},
+      "matches": true
+    },
+    {
+      "note": "æ is ae, in a given name",
+      "written": {"given_name": "Lætitia", "family_name": "Martin"},
+      "shown": {"given_name": "LAETITIA", "family_name": "MARTIN"},
+      "matches": true
+    },
+    {
+      "note": "œ and æ the other way: the organisation typed two letters, the wallet shows one",
+      "written": {"given_name": "Laetitia", "family_name": "Lecoeur"},
+      "shown": {"given_name": "Lætitia", "family_name": "Lecœur"},
+      "matches": true
+    },
+    {
+      "note": "ß is ss",
+      "written": {"given_name": "Greta", "family_name": "Weiß"},
+      "shown": {"given_name": "GRETA", "family_name": "WEISS"},
+      "matches": true
+    },
+    {
+      "note": "ü is u: the umlaut is an accent",
+      "written": {"given_name": "Greta", "family_name": "Müller"},
+      "shown": {"given_name": "GRETA", "family_name": "MULLER"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: ue for ü is another spelling, and the rule has no spelling table beyond œ, æ and ß",
+      "written": {"given_name": "Greta", "family_name": "Müller"},
+      "shown": {"given_name": "GRETA", "family_name": "MUELLER"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: ø is a letter of its own, not an accented o",
+      "written": {"given_name": "Søren", "family_name": "Martin"},
+      "shown": {"given_name": "SOREN", "family_name": "MARTIN"},
+      "matches": false
+    },
+    {
+      "note": "a double-barrelled family name: a hyphen is not a difference",
+      "written": {"given_name": "Camille", "family_name": "Dupont-Martin"},
+      "shown": {"given_name": "CAMILLE", "family_name": "DUPONT MARTIN"},
+      "matches": true
+    },
+    {
+      "note": "a double-barrelled family name written with a space, shown with a hyphen",
+      "written": {"given_name": "Camille", "family_name": "Dupont Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont-Martin"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: one of two family names is not the family name",
+      "written": {"given_name": "Camille", "family_name": "Dupont"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont-Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the first of two family names written apart",
+      "written": {"given_name": "Lucía", "family_name": "García"},
+      "shown": {"given_name": "LUCIA", "family_name": "GARCIA LOPEZ"},
+      "matches": false
+    },
+    {
+      "note": "the family name at birth, when the credential gives one: the organisation knows the person by it",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont", "family_name_birth": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "the family name in use, when the credential gives both",
+      "written": {"given_name": "Camille", "family_name": "Dupont"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont", "family_name_birth": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: neither the family name nor the family name at birth",
+      "written": {"given_name": "Camille", "family_name": "Durand"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont", "family_name_birth": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the two family names of a person written as one",
+      "written": {"given_name": "Camille", "family_name": "Dupont Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont", "family_name_birth": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "a family name with particles, in capitals",
+      "written": {"given_name": "Jeanne", "family_name": "de La Fontaine"},
+      "shown": {"given_name": "JEANNE", "family_name": "DE LA FONTAINE"},
+      "matches": true
+    },
+    {
+      "note": "particles written together: spacing is not a difference",
+      "written": {"given_name": "Jeanne", "family_name": "de La Fontaine"},
+      "shown": {"given_name": "Jeanne", "family_name": "Delafontaine"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: a particle left out. It is part of the name",
+      "written": {"given_name": "Jeanne", "family_name": "La Fontaine"},
+      "shown": {"given_name": "Jeanne", "family_name": "de La Fontaine"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: a particle the wallet does not show",
+      "written": {"given_name": "Jeanne", "family_name": "de La Fontaine"},
+      "shown": {"given_name": "Jeanne", "family_name": "Fontaine"},
+      "matches": false
+    },
+    {
+      "note": "a straight apostrophe and a typographic one",
+      "written": {"given_name": "Jean", "family_name": "d'Alembert"},
+      "shown": {"given_name": "Jean", "family_name": "d’Alembert"},
+      "matches": true
+    },
+    {
+      "note": "an apostrophe shown as a space",
+      "written": {"given_name": "Jean", "family_name": "d’Alembert"},
+      "shown": {"given_name": "JEAN", "family_name": "D ALEMBERT"},
+      "matches": true
+    },
+    {
+      "note": "an apostrophe not shown at all",
+      "written": {"given_name": "Jean", "family_name": "d'Alembert"},
+      "shown": {"given_name": "JEAN", "family_name": "DALEMBERT"},
+      "matches": true
+    },
+    {
+      "note": "an apostrophe typed as the letter-apostrophe some keyboards give",
+      "written": {"given_name": "Nora", "family_name": "O'Brien"},
+      "shown": {"given_name": "Nora", "family_name": "OʼBrien"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: the particle before the apostrophe left out",
+      "written": {"given_name": "Jean", "family_name": "Alembert"},
+      "shown": {"given_name": "Jean", "family_name": "d'Alembert"},
+      "matches": false
+    },
+    {
+      "note": "an apostrophe in a given name",
+      "written": {"given_name": "N'Deye", "family_name": "Martin"},
+      "shown": {"given_name": "NDEYE", "family_name": "MARTIN"},
+      "matches": true
+    },
+    {
+      "note": "spaces at the ends and runs of spaces",
+      "written": {"given_name": "  Camille ", "family_name": "de   La  Fontaine"},
+      "shown": {"given_name": "Camille", "family_name": "de La Fontaine"},
+      "matches": true
+    },
+    {
+      "note": "several given names: the organisation wrote the first",
+      "written": {"given_name": "Marie", "family_name": "Martin"},
+      "shown": {"given_name": "Marie Claire Jeanne", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "several given names: the organisation wrote the one in use, which is the second",
+      "written": {"given_name": "Claire", "family_name": "Martin"},
+      "shown": {"given_name": "Marie Claire Jeanne", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "several given names with commas between them",
+      "written": {"given_name": "Jeanne", "family_name": "Martin"},
+      "shown": {"given_name": "Marie, Claire, Jeanne", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "several given names given as a list",
+      "written": {"given_name": "Claire", "family_name": "Martin"},
+      "shown": {"given_name": ["Marie", "Claire", "Jeanne"], "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "a compound given name, among several",
+      "written": {"given_name": "Jean-Pierre", "family_name": "Martin"},
+      "shown": {"given_name": "Jean-Pierre Marie", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "a compound given name written with a space: it is itself",
+      "written": {"given_name": "Jean Pierre", "family_name": "Martin"},
+      "shown": {"given_name": "Jean-Pierre", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "a compound given name written as one word",
+      "written": {"given_name": "Annemarie", "family_name": "Martin"},
+      "shown": {"given_name": "Anne-Marie", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: the first half of a compound given name. Jean is not Jean-Pierre",
+      "written": {"given_name": "Jean", "family_name": "Martin"},
+      "shown": {"given_name": "Jean-Pierre", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the second half of a compound given name",
+      "written": {"given_name": "Pierre", "family_name": "Martin"},
+      "shown": {"given_name": "Jean-Pierre Marie", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: a compound given name, when the wallet shows only its first half",
+      "written": {"given_name": "Jean-Pierre", "family_name": "Martin"},
+      "shown": {"given_name": "Jean", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "the wallet lists Jean and Pierre as separate given names: Jean alone is one of them",
+      "written": {"given_name": "Jean", "family_name": "Martin"},
+      "shown": {"given_name": "Jean Pierre Marie", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "the wallet lists Jean and Pierre one after the other, without a hyphen: Jean-Pierre is those two in a row (a hyphen is not a difference, and a document in capitals may drop it)",
+      "written": {"given_name": "Jean-Pierre", "family_name": "Martin"},
+      "shown": {"given_name": "JEAN PIERRE MARIE", "family_name": "MARTIN"},
+      "matches": true
+    },
+    {
+      "note": "the same with commas between the wallet's given names",
+      "written": {"given_name": "Jean Pierre", "family_name": "Martin"},
+      "shown": {"given_name": "Jean, Pierre, Marie", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "two given names in a row that are not the first two",
+      "written": {"given_name": "Pierre Marie", "family_name": "Martin"},
+      "shown": {"given_name": "Jean Pierre Marie", "family_name": "Martin"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: two given names that are not next to each other",
+      "written": {"given_name": "Jean Marie", "family_name": "Martin"},
+      "shown": {"given_name": "Jean Pierre Marie", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: two given names in the other order",
+      "written": {"given_name": "Marie Jean", "family_name": "Martin"},
+      "shown": {"given_name": "Jean Marie", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: an initial",
+      "written": {"given_name": "J.", "family_name": "Martin"},
+      "shown": {"given_name": "Jean", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the initials of a compound given name",
+      "written": {"given_name": "J-P", "family_name": "Martin"},
+      "shown": {"given_name": "Jean-Pierre", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: a short form of the given name",
+      "written": {"given_name": "Cathy", "family_name": "Martin"},
+      "shown": {"given_name": "Catherine", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: one letter apart",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Martyn"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: a letter doubled",
+      "written": {"given_name": "Philippe", "family_name": "Martin"},
+      "shown": {"given_name": "Philipe", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the two fields the wrong way round",
+      "written": {"given_name": "Martin", "family_name": "Camille"},
+      "shown": {"given_name": "Camille", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the family name at birth written as the given name",
+      "written": {"given_name": "Martin", "family_name": "Dupont"},
+      "shown": {"given_name": "Camille", "family_name": "Dupont", "family_name_birth": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the right family name, another given name",
+      "written": {"given_name": "Claire", "family_name": "Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the right given name, another family name",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Bernard"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the whole name written in the given-name field",
+      "written": {"given_name": "Camille Martin", "family_name": "Martin"},
+      "shown": {"given_name": "Camille", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the wallet shows no given name",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "", "family_name": "Martin"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: the wallet shows no family name",
+      "written": {"given_name": "Camille", "family_name": "Martin"},
+      "shown": {"given_name": "Camille"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: a written name with no letter in it is no name",
+      "written": {"given_name": "-", "family_name": "'"},
+      "shown": {"given_name": "-", "family_name": "'"},
+      "matches": false
+    },
+    {
+      "note": "Greek: case, the accent, and the final sigma",
+      "written": {"given_name": "Ελένη", "family_name": "Παπαδόπουλος"},
+      "shown": {"given_name": "ΕΛΕΝΗ", "family_name": "ΠΑΠΑΔΟΠΟΥΛΟΣ"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: one alphabet is never read as another",
+      "written": {"given_name": "Ivan", "family_name": "Petrov"},
+      "shown": {"given_name": "Иван", "family_name": "Петров"},
+      "matches": false
+    },
+    {
+      "note": "Cyrillic: case is not a difference, and й stays й in capitals",
+      "written": {"given_name": "Андрей", "family_name": "Зарецкий"},
+      "shown": {"given_name": "АНДРЕЙ", "family_name": "ЗАРЕЦКИЙ"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: й is a letter of its own, not и with an accent",
+      "written": {"given_name": "Андрей", "family_name": "Зарецкий"},
+      "shown": {"given_name": "АНДРЕИ", "family_name": "ЗАРЕЦКИИ"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: ё is a letter of its own, not е with an accent",
+      "written": {"given_name": "Алёна", "family_name": "Верешкова"},
+      "shown": {"given_name": "АЛЕНА", "family_name": "ВЕРЕШКОВА"},
+      "matches": false
+    },
+    {
+      "note": "Cyrillic: the same ё typed as one letter and as е with a separate mark",
+      "written": {"given_name": "Алёна", "family_name": "Верешкова"},
+      "shown": {"given_name": "Алёна", "family_name": "Верешкова"},
+      "matches": true
+    },
+    {
+      "note": "NOT a match: ў is a letter of its own, not у with an accent",
+      "written": {"given_name": "Алесь", "family_name": "Краўчонак"},
+      "shown": {"given_name": "АЛЕСЬ", "family_name": "КРАУЧОНАК"},
+      "matches": false
+    },
+    {
+      "note": "NOT a match: ї is a letter of its own, not і with an accent",
+      "written": {"given_name": "Ярослава", "family_name": "Заїченко"},
+      "shown": {"given_name": "ЯРОСЛАВА", "family_name": "ЗАІЧЕНКО"},
+      "matches": false
+    },
+    {
+      "note": "Turkish: ı is i, as a document in capitals writes it",
+      "written": {"given_name": "Işıl", "family_name": "Kayırcı"},
+      "shown": {"given_name": "ISIL", "family_name": "KAYIRCI"},
+      "matches": true
+    },
+    {
+      "note": "Turkish: ı is i the other way, the organisation typed i",
+      "written": {"given_name": "Isil", "family_name": "Kayirci"},
+      "shown": {"given_name": "Işıl", "family_name": "Kayırcı"},
+      "matches": true
+    },
+    {
+      "note": "Turkish: İ is i, and the cedilla is an accent",
+      "written": {"given_name": "İlkay", "family_name": "Demirtaşlı"},
+      "shown": {"given_name": "ILKAY", "family_name": "DEMIRTASLI"},
+      "matches": true
+    },
+    {
+      "note": "Turkish: a document in capitals with the dotted İ",
+      "written": {"given_name": "Ilkay", "family_name": "Demirtasli"},
+      "shown": {"given_name": "İLKAY", "family_name": "DEMİRTAŞLI"},
+      "matches": true
+    }
+  ]
+}
